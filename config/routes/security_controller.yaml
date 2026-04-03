@@ -1,0 +1,31 @@
+app_home:
+    path: /
+    controller: App\Controller\HomeController::index
+
+app_category_list:
+    path: /categories
+    controller: App\Controller\CategoryController::list
+
+app_category_show:
+    path: /categorie/{id}
+    controller: App\Controller\CategoryController::show
+
+app_catalogue:
+    path: /catalogue
+    controller: App\Controller\CatalogueController::index
+
+app_product_show:
+    path: /produit/{id}
+    controller: App\Controller\ProductController::show
+
+app_contact:
+    path: /contact
+    controller: App\Controller\ContactController::index
+
+app_cart:
+    path: /panier
+    controller: App\Controller\CartController::index
+
+app_legal:
+    path: /mentions-legales
+    controller: App\Controller\LegalController::index

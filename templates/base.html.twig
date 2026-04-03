@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Boutique Intime{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {% block stylesheets %}
+        {{ encore_entry_link_tags('app') }}
+    {% endblock %}
+</head>
+<body>
+
+    {% include 'partials/_navbar.html.twig' %}
+
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    {% include 'partials/_footer.html.twig' %}
+
+    {# Modal 18+ #}
+    {% if not age_confirmed() %}
+        <div class="modal fade" id="ageModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content bg-dark text-light border-0">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title">Accès réservé aux majeurs</h5>
+                    </div>
+                    <div class="modal-body">
+                        Ce site est réservé aux personnes majeures.
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button id="confirmAge" class="btn btn-danger">J’ai 18 ans ou plus</button>
+                        <button id="denyAge" class="btn btn-secondary">Quitter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% block javascripts %}
+        {{ encore_entry_script_tags('app') }}
+    {% endblock %}
+
+    {% if not age_confirmed() %}
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const modalElement = document.getElementById('ageModal');
+
+                if (modalElement && typeof bootstrap !== 'undefined') {
+                    const ageModal = new bootstrap.Modal(modalElement);
+                    ageModal.show();
+
+                    document.getElementById('confirmAge').addEventListener('click', function() {
+                        document.cookie = "age_confirmed=true; path=/; max-age=" + 60*60*24*30;
+                        location.reload();
+                    });
+
+                    document.getElementById('denyAge').addEventListener('click', function() {
+                        window.location.href = "https://google.com";
+                    });
+                }
+            });
+        </script>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil | Boutique Intime{% endblock %}
+{% block meta_description %}Découvrez une boutique élégante et raffinée dédiée au bien-être intime.{% endblock %}
+
+{% block body %}
+<section class="hero-section py-5">
+    <div class="container py-lg-5">
+        <div class="row align-items-center min-vh-60">
+            <div class="col-lg-8">
+                <p class="hero-subtitle mb-3">Élégance • Désir • Raffinement</p>
+                <h1 class="hero-title mb-4">Explorez une sensualité assumée, chic et délicate</h1>
+                <p class="hero-description mb-4">
+                    Découvrez une sélection premium pensée pour sublimer l’intime avec douceur,
+                    style et discrétion.
+                </p>
+                <a href="{{ path('app_catalogue') }}" class="btn btn-primary-custom">Découvrir la collection</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title mb-4">Nos univers</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="category-card h-100">
+                    <h3>Bien-être intime</h3>
+                    <p class="mb-0">Des essentiels élégants pour prendre soin de soi.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="category-card h-100">
+                    <h3>Accessoires raffinés</h3>
+                    <p class="mb-0">Une sélection pensée pour allier plaisir et esthétique.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="category-card h-100">
+                    <h3>Coffrets & idées cadeaux</h3>
+                    <p class="mb-0">Des attentions sensuelles à offrir ou à s’offrir.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="cta-box text-center">
+            <h2 class="mb-3">Une boutique pensée pour inspirer confiance</h2>
+            <p class="mb-4">
+                Des produits choisis avec exigence, une ambiance soignée et une expérience discrète
+                pour une découverte en toute sérénité.
+            </p>
+            <a href="{{ path('app_catalogue') }}" class="btn btn-outline-gold">Voir le catalogue</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

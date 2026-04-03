@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# Ce fichier configure tes services Symfony
+
+parameters: {} # ⚠️ vide mais valide, évite l'erreur de type
+
+services:
+    # configuration par défaut pour les services
+    _defaults:
+        autowire: true      # injection automatique des dépendances
+        autoconfigure: true # enregistre automatiquement les services comme commandes, listeners, etc.
+
+    # rend toutes les classes de src/ disponibles comme services
+    App\:
+        resource: '../src/'
+
+    # configuration spécifique pour les commandes
+    App\Command\:
+        resource: '../src/Command'
+        tags: ['console.command']
+        autowire: true

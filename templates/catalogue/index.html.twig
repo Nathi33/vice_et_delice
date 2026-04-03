@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue | Boutique Intime{% endblock %}
+{% block meta_description %}Parcourez notre catalogue de produits intimes premium, élégants et raffinés.{% endblock %}
+
+{% block body %}
+<section class="page-banner py-5">
+    <div class="container">
+        <h1 class="mb-2">Notre catalogue</h1>
+        <p class="page-banner-text mb-0">Une sélection délicate, premium et assumée.</p>
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for product in products %}
+                <div class="col-sm-6 col-lg-4">
+                    <article class="product-card h-100">
+                        <a href="{{ path('app_product_show', { id: product.id }) }}" class="d-block">
+                            <img src="{{ product.image }}" alt="{{ product.title }}" class="product-image">
+                        </a>
+
+                        <div class="p-4 d-flex flex-column h-100">
+                            <span class="product-category">{{ product.category|default('Collection intime') }}</span>
+
+                            <h2 class="product-title mt-2">
+                                <a href="{{ path('app_product_show', { id: product.id }) }}">{{ product.title }}</a>
+                            </h2>
+
+                            <p class="product-price mt-2 mb-2">{{ product.price_with_taxes|default(0)|number_format(2, ',', ' ') }} €</p>
+
+                            {% if product.available %}
+                                <p class="product-stock in-stock">En stock</p>
+                            {% else %}
+                                <p class="product-stock out-stock">Rupture de stock</p>
+                            {% endif %}
+
+                            <div class="mt-auto pt-3">
+                                <a href="{{ path('app_product_show', { id: product.id }) }}" class="btn btn-outline-gold w-100">
+                                    Voir les détails
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <p>Aucun produit disponible pour le moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
